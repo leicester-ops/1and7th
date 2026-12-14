@@ -30,6 +30,7 @@ body {
     animation: floatUp 8s linear infinite;
     opacity: 0;
     pointer-events: none;
+    z-index: 10;
 }
 
 @keyframes floatUp {
@@ -37,7 +38,9 @@ body {
         transform: translateY(0) rotate(0deg);
         opacity: 0;
     }
-    20% { opacity: 0.7; }
+    20% {
+        opacity: 0.7;
+    }
     100% {
         transform: translateY(-110vh) rotate(360deg);
         opacity: 0;
@@ -137,12 +140,14 @@ body {
     text-align: left;
     animation: letterAppear 1.2s ease;
     border: 1px solid #f5dce5;
+    margin: 20px auto;
 }
 
 .letter h2 {
     text-align: center;
     color: #c27b98;
     font-size: 27px;
+    line-height: 1.4;
     margin-bottom: 10px;
 }
 
@@ -157,11 +162,11 @@ body {
     font-size: 16px;
     line-height: 1.9;
     color: #795665;
-    white-space: pre-line;
 }
 
 .letter-content p {
     margin-bottom: 20px;
+    text-align: left;
 }
 
 .signature {
@@ -179,25 +184,16 @@ body {
     color: #c18ca1;
 }
 
-button {
-    margin-top: 25px;
-    padding: 12px 25px;
-    border: none;
-    border-radius: 25px;
-    background: #e8a9c1;
-    color: white;
-    font-size: 14px;
-    cursor: pointer;
-    font-family: inherit;
-}
-
-button:hover {
-    background: #d58eaa;
-}
-
+/* Animations */
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes letterAppear {
@@ -267,15 +263,15 @@ button:hover {
 
         <div class="letter-content">
 
-            <p>Good morning, my love! ❤️ Happy would-be 1 year and 7 months to us. I know things are different now because of my mistakes, and I'm really sorry for putting us in this situation. But I'm still very thankful that you're giving me another chance to make things right and show you that I can change. I know you've given me so many chances already, and I don't want you to feel that all your patience and trust are going to waste. I genuinely want to become better, not just through my words but through the way I treat you and how I handle things moving forward.</p>
+            <p>Good morning Baby, happy would be 1 year and 7 months to us kung hindi ako nagloko. I know hindi na tayo tulad ng dati dahil sa mga pagkakamali ko, and I'm really sorry for putting us in this situation 😔 Kaya I'm very grateful sa ilang beses mong pagbigay sakin ng chance to make things right and show you that I can change. Alam ko nagsasawa ka na sa ilang beses ko na pagsayang sa mga chances na binibigay mo. I don't want you to feel that all your patience, time, and trust are going to waste. I genuinely want to become better, not just through my words but especially through the way I treat you and how I handle things with us moving forward.</p>
 
-            <p>I'm also sorry for only greeting you now. I was already so sleepy last night when midnight came that I didn't realize I hadn't greeted you yet. It honestly slipped my mind, but I still wanted to make sure I greeted you and let you know that this day means something to me.</p>
+            <p>I'm also sorry Baby kung ngayon ko lang nasend, masyado akong nalibang nung naglalaro tayo at inantok na ako nung midnight at natulog ng hindi kita binabati 🥺😭 But I still wanted to make sure I greeted you at gusto ko malaman mo na this day is special kahit wala na tayo. Gusto ko malaman mo na mahal na mahal kita at today still means something to me kahit hindi na tayo 🤗</p>
 
-            <p>I know we still have a lot to work on, especially me, and I know rebuilding your trust won't happen overnight. But I want you to know that I'm willing to put in the effort and be consistent with the changes I'm making. I don't want us to keep going through the same things over and over again. I want us to understand each other better, communicate properly, and always consider each other's feelings. I want to give you the love, reassurance, and peace that you deserve.</p>
+            <p>I know marami pa tayong dapat improve at baguhin, mostly ako, and I know rebuilding your trust won't happen overnight. It's been a long time, but I want you to know that I'm still willing to put in the effort and be consistent with the changes I'm making. I'm tired of us going through the same things over and over again because of me. Gusto ko na intindihin natin ang isa't isa ng mas mahinahon, pag usapan ng maayos ang mga di pagkakaintindihan, at maging transparent sa feelings natin. I want to give you the love, reassurance, and peace that you deserve since day one baby 🤗</p>
 
-            <p>I'm still looking forward to more memories with you, more random conversations, more laughter, and even the simplest moments together. I still pray for us every day, that God will continue to guide us, help us grow, and give us the wisdom to handle everything with patience and understanding. I hope we get to experience more months and years together and eventually look back at this chapter knowing how much we've grown from it.</p>
+            <p>I'm still looking forward to more memories with you, more future plan conversations, the laughter that I miss so much, hugs and kisses, at even mga simple at random na pwede mangyari about satin. I pray for us every day I go home from work, that God will continue to guide us, help us grow, and give us the wisdom to handle everything with patience and understanding. I hope we get to experience more months and years together and eventually look back at this chapter of our relationship and know how much we've been through and still didn't give up 🤗🥰</p>
 
-            <p>Thank you for still believing in me and for giving me the opportunity to prove myself again. I appreciate you so much, and I hope you never doubt how much you mean to me. Please take care of yourself today, eat on time, drink plenty of water, and don't exhaust yourself too much. I hope you have a good morning and a wonderful day ahead. I'm always proud of you and I'll continue supporting you in everything you do. I love you so much! ❤️</p>
+            <p>Thank you for still believing in me and for giving me the opportunity to prove myself again, I appreciate you so much, and I hope you never doubt how much you mean to me 🥹 Please take care of yourself today, kumain ka sa oras, uminom ka ng maraming tubig, at wag magpakapagod at stress. I hope you have a good morning and a great and blessed day ahead, I'm always proud of you and I'll continue supporting you in everything you do. I love you so much! 🤗🥰❤️</p>
 
         </div>
 
@@ -305,10 +301,12 @@ function openLetter() {
     setTimeout(() => {
         opening.style.display = "none";
         letter.style.display = "block";
+
         window.scrollTo({
             top: 0,
             behavior: "smooth"
         });
+
     }, 800);
 
 }
