@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe5ee, #fbd0df, #fff0f5);
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+    color: #87546a;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #e99ab8;
+    font-size: 20px;
+    animation: floatUp 8s linear infinite;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 0.7; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Main Container */
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+}
+
+/* Opening Screen */
+.opening {
+    animation: fadeIn 1.5s ease;
+}
+
+.opening h1 {
+    font-size: 32px;
+    color: #bd7895;
+    margin-bottom: 12px;
+}
+
+.opening p {
+    font-size: 15px;
+    margin-bottom: 35px;
+    color: #a47789;
+}
+
+/* Envelope */
+.envelope {
+    width: 260px;
+    height: 175px;
+    background: #eeb3c9;
+    margin: auto;
+    position: relative;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 12px 25px #c887a544;
+    transition: transform 0.3s;
+}
+
+.envelope:hover {
+    transform: translateY(-6px);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-top: 100px solid #d98eac;
+    z-index: 3;
+    transform-origin: top;
+    transition: transform 0.8s;
+}
+
+.envelope::after {
+    content: "♡";
+    position: absolute;
+    top: 70px;
+    left: 110px;
+    font-size: 40px;
+    color: #fff5f8;
+    z-index: 4;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope-text {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    font-size: 14px;
+    color: #fff;
+    z-index: 2;
+}
+
+/* Letter */
+.letter {
+    display: none;
+    width: 100%;
+    max-width: 650px;
+    background: #fffaf8;
+    padding: 35px 28px;
+    border-radius: 8px;
+    box-shadow: 0 10px 35px #b77c9433;
+    text-align: left;
+    animation: letterAppear 1.2s ease;
+    border: 1px solid #f5dce5;
+}
+
+.letter h2 {
+    text-align: center;
+    color: #c27b98;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.date {
+    text-align: center;
+    font-size: 13px;
+    color: #bd91a3;
+    margin-bottom: 30px;
+}
+
+.letter-content {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #795665;
+    white-space: pre-line;
+}
+
+.letter-content p {
+    margin-bottom: 20px;
+}
+
+.signature {
+    text-align: center;
+    color: #c27b98;
+    font-size: 20px;
+    font-style: italic;
+    margin-top: 30px;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #c18ca1;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #e8a9c1;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+button:hover {
+    background: #d58eaa;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .opening h1 {
+        font-size: 27px;
+    }
+
+    .letter {
+        padding: 28px 21px;
+    }
+
+    .letter h2 {
+        font-size: 23px;
+    }
+
+    .letter-content {
+        font-size: 15px;
+        line-height: 1.85;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Opening Screen -->
+    <div class="opening" id="opening">
+
+        <h1>A Letter For You ♡</h1>
+
+        <p>I have something I want you to read...</p>
+
+        <div class="envelope" id="envelope" onclick="openLetter()">
+            <div class="envelope-text">
+                For You, With Love
+            </div>
+        </div>
+
+        <p style="margin-top:30px;">
+            Tap the envelope to open ♡
+        </p>
+
+    </div>
+
+    <!-- Letter -->
+    <div class="letter" id="letter">
+
+        <h2>Happy Would-Be 1 Year & 7 Months ♡</h2>
+
+        <div class="date">
+            A little letter from me to you
+        </div>
+
+        <div class="letter-content">
+
+            <p>Good morning, my love! ❤️ Happy would-be 1 year and 7 months to us. I know things are different now because of my mistakes, and I'm really sorry for putting us in this situation. But I'm still very thankful that you're giving me another chance to make things right and show you that I can change. I know you've given me so many chances already, and I don't want you to feel that all your patience and trust are going to waste. I genuinely want to become better, not just through my words but through the way I treat you and how I handle things moving forward.</p>
+
+            <p>I'm also sorry for only greeting you now. I was already so sleepy last night when midnight came that I didn't realize I hadn't greeted you yet. It honestly slipped my mind, but I still wanted to make sure I greeted you and let you know that this day means something to me.</p>
+
+            <p>I know we still have a lot to work on, especially me, and I know rebuilding your trust won't happen overnight. But I want you to know that I'm willing to put in the effort and be consistent with the changes I'm making. I don't want us to keep going through the same things over and over again. I want us to understand each other better, communicate properly, and always consider each other's feelings. I want to give you the love, reassurance, and peace that you deserve.</p>
+
+            <p>I'm still looking forward to more memories with you, more random conversations, more laughter, and even the simplest moments together. I still pray for us every day, that God will continue to guide us, help us grow, and give us the wisdom to handle everything with patience and understanding. I hope we get to experience more months and years together and eventually look back at this chapter knowing how much we've grown from it.</p>
+
+            <p>Thank you for still believing in me and for giving me the opportunity to prove myself again. I appreciate you so much, and I hope you never doubt how much you mean to me. Please take care of yourself today, eat on time, drink plenty of water, and don't exhaust yourself too much. I hope you have a good morning and a wonderful day ahead. I'm always proud of you and I'll continue supporting you in everything you do. I love you so much! ❤️</p>
+
+        </div>
+
+        <div class="signature">
+            Always hoping for us ♡
+        </div>
+
+        <div class="footer">
+            Made with love, just for you.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// Open the envelope and reveal the letter
+function openLetter() {
+
+    const opening = document.getElementById("opening");
+    const letter = document.getElementById("letter");
+    const envelope = document.getElementById("envelope");
+
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+        opening.style.display = "none";
+        letter.style.display = "block";
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }, 800);
+
+}
+
+// Floating heart animation
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "♡";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+
+}
+
+setInterval(createHeart, 800);
+
+</script>
+
+</body>
+</html>
